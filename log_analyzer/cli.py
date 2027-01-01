@@ -53,7 +53,7 @@ def main(argv: list[str] | None = None) -> int:
             sent += hit.size
             first, last = min(first or hit.time, hit.time), max(last or hit.time, hit.time)
             watcher.see(hit)
-    except OSError as err:
+    except (OSError, EOFError) as err:  # EOFError: a half-written .gz
         print(f"log-analyzer: {err}", file=sys.stderr)
         return 2
     if not total:
