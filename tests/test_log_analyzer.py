@@ -95,3 +95,9 @@ def test_cli(tmp_path, capsys):
     assert json.loads(capsys.readouterr().out)["findings"][0]["level"] == "high"
     (tmp_path / "x").write_text("nope\n")
     assert main([str(tmp_path / "x")]) == 2 and main([str(tmp_path / "none")]) == 2
+
+
+def test_truncated_gzip_is_reported_not_crashed(tmp_path):
+    path = tmp_path / "cut.log.gz"
+    path.write_bytes(gzip.compress(SAMPLE.read_bytes())[:-20])
+    assert main([str(path)]) == 2
